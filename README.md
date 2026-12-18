@@ -1,4 +1,4 @@
-# 고천중 가을밤 천체관측 신청 페이지
+# 고천중 겨울밤 천체관측 신청 페이지
 
 - 학생·학부모용 페이지: https://syjh0412.github.io/stargazing/
 - 접수 창구와 기록: Google Apps Script(`Code.gs`) + 구글 시트 '신청' 탭

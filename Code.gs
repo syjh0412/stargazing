@@ -1,5 +1,5 @@
 /**
- * 고천중 가을밤 천체관측 — 신청 페이지 (Google Apps Script 하나로 페이지 + 접수)
+ * 고천중 겨울밤 천체관측 — 신청 페이지 (Google Apps Script 하나로 페이지 + 접수)
  * ------------------------------------------------------------------
  * 설치 (5분)
  *  1) 새 구글 시트 → 확장 프로그램 → Apps Script
@@ -21,7 +21,7 @@ var EVENT = {
   WAIT: 5,                                // 대기 인원
   GRADES: ['1'],                          // 정식 신청 가능 학년 — 2학년 추가 모집 때 ['1', '2'] 로 바꾸고 '새 버전' 배포
   PRE_GRADES: ['1', '2'],                 // 예비신청은 1·2학년 모두 (추가 모집 인원 가늠용)
-  REFLECT_AT: '2026-11-23T20:30:00+09:00', // 관측 일지(소감) 쓰기가 열리는 시각
+  REFLECT_AT: '2026-12-21T20:30:00+09:00', // 관측 일지(소감) 쓰기가 열리는 시각
   STAFF_PIN: '1234',                      // 선생님 탭 비밀번호
   NOTIFY: true                            // 불참 알림이 오면 이 스크립트 주인(선생님) 메일로 알림
 };
@@ -30,7 +30,7 @@ var HEAD = ['접수번호','접수시각','상태','학년','반','번호','이�
 
 function doGet(){
   return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('가을밤 천체관측 신청 | 고천중학교')
+    .setTitle('겨울밤 천체관측 신청 | 고천중학교')
     .addMetaTag('viewport','width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
@@ -209,7 +209,7 @@ function absent(f){
     tab_(ABS_SHEET, ABS_HEAD, '#7a2c47').appendRow([new Date(), w.g, w.b, w.n, w.name, why, '']);
     if(EVENT.NOTIFY){
       try{ MailApp.sendEmail(Session.getEffectiveUser().getEmail(), '[천체관측] 불참 알림 – '+w.g+'학년 '+w.b+'반 '+w.name,
-        w.g+'학년 '+w.b+'반 '+w.n+'번 '+w.name+' 학생이 11/23 천체관측에 참여하지 못한다고 알렸습니다.\n사유: '+why+'\n\n구글 시트의 \'불참알림\' 탭과 \'신청\' 탭(상태: 불참 알림)을 확인해 주세요.'); }catch(e){}
+        w.g+'학년 '+w.b+'반 '+w.n+'번 '+w.name+' 학생이 12/21 천체관측에 참여하지 못한다고 알렸습니다.\n사유: '+why+'\n\n구글 시트의 \'불참알림\' 탭과 \'신청\' 탭(상태: 불참 알림)을 확인해 주세요.'); }catch(e){}
     }
     return {ok:true};
   } finally { lock.releaseLock(); }
@@ -225,7 +225,7 @@ function savePre(f){
 function saveRefl(f){
   var w = who_(f); if(!findP_(w)) return {ok:false, msg:'참가자 명단에서 찾지 못했어요.'};
   var cc = checkCode_(w, f.code, false); if(cc) return {ok:false, msg:cc};
-  if(new Date() < new Date(EVENT.REFLECT_AT)) return {ok:false, msg:'관측 일지는 관측이 끝난 뒤(11/23 20:30)부터 쓸 수 있어요.'};
+  if(new Date() < new Date(EVENT.REFLECT_AT)) return {ok:false, msg:'관측 일지는 관측이 끝난 뒤(12/21 20:30)부터 쓸 수 있어요.'};
   var a = f.a || {};
   upsert_(tab_(REFL_SHEET, REFL_HEAD, '#0f5c4d'), REFL_HEAD, w,
     [clean_(a.seen,80), clean_(a.desc,500), clean_(a.diff,400), clean_(a.learn,600), clean_(a.feel,600), clean_(a.plan,400), clean_(a.tags,80), clean_(a.stars,2)]);
