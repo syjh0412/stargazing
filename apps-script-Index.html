@@ -315,7 +315,7 @@ footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:v
     <div class="crewcard">
      <h3>📅 꼭 기억할 일정</h3>
      <ul class="sched">
-      <li><time>12. 21.(월) 15:20</time><span><b>사전 안전교육</b> · 과학실 <span class="tag">필수</span> → 끝나면 집에 갔다가 다시 와요</span></li>
+      <li><time>12. 21.(월) 13:10</time><span><b>사전 안전교육</b> · 과학실 <span class="tag">필수</span> → 수업이 끝나면 집에 갔다가 다시 와요</span></li>
       <li><time>12. 21.(월) 16:00</time><span>날씨에 따라 진행 여부를 보호자 연락처로 문자 안내</span></li>
       <li><time>12. 21.(월) 17:50</time><span><b>바우하우스 집합</b> · 한겨울 복장으로</span></li>
       <li><time>18:00 – 18:45</time><span><b>1차 관측</b> · 운동장 망원경</span></li>
@@ -346,7 +346,7 @@ footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:v
    <div data-pane="pre" hidden>
     <div class="crewcard">
      <h3>🦺 사전 활동 1. 안전 약속</h3>
-     <p class="sub2">12월 21일(월) 15:20 과학실 안전교육에서 다시 이야기할 내용이에요. 미리 읽어 두세요.</p>
+     <p class="sub2">12월 21일(월) 13:10 과학실 안전교육에서 다시 이야기할 내용이에요. 미리 읽어 두세요.</p>
      <ol class="rules">
       <li><b>한겨울 복장</b>: 두꺼운 외투, 모자, 목도리, 장갑, 두꺼운 양말. 밤에는 0℃ 가까이 내려가요.</li>
       <li><b>어두운 운동장에서는 걷기</b>: 뛰지 않고, 정해진 길로 조와 함께 움직여요.</li>
@@ -511,7 +511,7 @@ footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:v
   <div class="notes">
    <div class="note warn"><div class="ic">🧣</div><div><b>한겨울 복장으로 오세요</b><p>밤에는 0℃ 안팎까지 내려가고, 운동장에서 한 시간 동안 서서 관측하면 훨씬 춥게 느껴져요. 두꺼운 외투, 모자, 목도리, 장갑, 두꺼운 양말을 챙겨 주세요. 따뜻한 물이 든 보온병도 좋아요. 핫팩은 학교에서 나눠 줍니다.</p></div></div>
    <div class="note"><div class="ic">📱</div><div><b>불빛 예절</b><p>밝은 불빛은 어둠에 익숙해진 눈을 처음으로 되돌려요. 관측하는 동안 휴대폰 화면 밝기를 낮추고, 손전등이나 화면 불빛을 하늘·망원경·친구 얼굴 쪽으로 비추지 않기로 해요.</p></div></div>
-   <div class="note"><div class="ic">🦺</div><div><b>사전 안전교육 (필수)</b><p>12월 21일(월) 15:20, 과학실. 안전교육이 끝나면 집에 갔다가 저녁을 먹고 한겨울 복장으로 17:50까지 바우하우스로 와요.</p></div></div>
+   <div class="note"><div class="ic">🦺</div><div><b>사전 안전교육 (필수)</b><p>12월 21일(월) 13:10, 과학실. 수업이 끝나면 집에 갔다가 저녁을 먹고 한겨울 복장으로 17:50까지 바우하우스로 와요.</p></div></div>
    <div class="note"><div class="ic">🏠</div><div><b>귀가는 보호자와 함께</b><p>관측이 20:30에 끝나요. 보호자께서는 20:30까지 정문으로 와 주세요. 혼자 귀가해야 하면 신청할 때 '단독 귀가'를 골라 주시고, 집에 도착하면 담당 선생님께 문자를 보내 주세요.</p></div></div>
    <div class="note"><div class="ic">☁️</div><div><b>날씨가 나쁘면</b><p>흐리면 실내 프로그램(망원경 다루기, 별자리 프로그램)으로 바꾸고, 비·눈·한파 특보 때는 연기해요. 당일 16:00까지 알려 드립니다.</p></div></div>
    <div class="note"><div class="ic">📝</div><div><b>생활기록부</b><p>참여한 학생은 과학과 운영계획에 따라 생활기록부 특기사항에 기록됩니다.</p></div></div>
@@ -959,7 +959,7 @@ $('#f').addEventListener('submit',async e=>{
     $('#tkName').textContent=data.grade+'학년 '+data.cls+'반 '+r.name;
     const ok=r.status==='확정';$('#tkSt').className='tk-st '+(ok?'ok':'wait');$('#tkSt').textContent=ok?'참가 확정':'대기 '+r.rank+'번';
     $('#tkNo').textContent='No. '+String(r.no).padStart(3,'0');
-    $('#tkMsg').innerHTML=ok?'12월 21일(월) 15:20 과학실 안전교육에 꼭 참석해 주세요. 이 화면을 캡처해 두면 편해요.':'자리가 나면 대기 순서대로 담당 선생님이 연락드려요. 아래 \'신청 확인\'에서 언제든 상태를 볼 수 있어요.';
+    $('#tkMsg').innerHTML=ok?'12월 21일(월) 13:10 과학실 안전교육에 꼭 참석해 주세요. 이 화면을 캡처해 두면 편해요.':'자리가 나면 대기 순서대로 담당 선생님이 연락드려요. 아래 \'신청 확인\'에서 언제든 상태를 볼 수 있어요.';
     $('#ticket').classList.add('on'); $('#ticket').scrollIntoView({behavior:'smooth',block:'center'}); refresh();
   }catch(err){m.textContent='접수에 실패했어요. 다시 눌러 주세요. ('+err+')';m.className='msg err';btn.disabled=false;paint();}
 });
